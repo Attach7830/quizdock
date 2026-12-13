@@ -54,7 +54,7 @@ export class AcademyService {
    await this.rate('send-email:'+userId,5);await this.rate('daily-email',Math.min(1000,Math.max(100,Number(this.config.STUDENT_EMAIL_DAILY_LIMIT)||500)),DAY);
    const name=text(p.name)||text(email.split('@')[0]);
    const challenge=uid(),code=randomCode();await this.store.put(key,{email,userId,joinClass:eligible.joinClass,joinCode:eligible.joinClass?String(p.classCode).trim().toUpperCase():null,name,challenge,digest:await codeDigest(this.config.RESEND_API_KEY,challenge,code),tries:0,createdAt:now,expiresAt:now+600000});
-   return {key,challenge,mail:{from:this.config.EMAIL_FROM,to:[email],subject:'Your QuizDock sign-in code',text:`Your QuizDock sign-in code is ${code}. It expires in 10 minutes. Do not share it. Ignore this message if you did not request it.`}};
+   return {key,challenge,mail:{from:this.config.EMAIL_FROM,to:[email],subject:'Your Juegos TW sign-in code',text:`Your Juegos TW sign-in code is ${code}. It expires in 10 minutes. Do not share it. Ignore this message if you did not request it.`}};
   }
   await this.rate('verify-ip:'+await hash(ip),100,600000);const key='student-code:'+userId,c=await this.store.get(key);
   ensure(c&&c.expiresAt>now&&c.tries<6&&c.challenge===p.challenge,'Code expired or invalid. Request a new code.',401);c.tries++;await this.store.put(key,c);

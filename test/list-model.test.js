@@ -17,3 +17,13 @@ test('compiled snapshots retain stable IDs and have independent arrays',()=>{con
 test('empty drafts may be saved, but cannot start a game',()=>{assert.equal(validateList(list([])).cards.length,0);assert.throws(()=>compileQuestions(list([])),/Add cards/);});
 test('pair distractors exclude alternate accepted answers',()=>{const a=validateCard({prompt:'auto',answer:'car',alternatives:['automobile']}),b=pair('coche','automobile');assert.throws(()=>compileQuestions(list([a,b])),/distractor/);});
 test('limits and malformed quoting fail before import',()=>{assert.throws(()=>parseDelimited('Prompt,Answer\n"Unclosed,test'),/not closed/);assert.throws(()=>parseImport('x'.repeat(1000001)),/1 MB/);assert.throws(()=>validateList(list(Array.from({length:251},(_,i)=>pair(String(i),'a')))),/250/);});
+test('current and legacy CSV headers preserve protected card text',()=>{
+ const csv=exportList(list([pair('=2+2','@value')]),'csv');
+ assert.match(csv,/Juegos TW Safe Text/);
+ for(const file of [csv,csv.replace('Juegos TW Safe Text','QuizDock Safe Text')]){
+  const result=parseImport(file,'csv');
+  assert.equal(result.errors.length,0);
+  assert.equal(result.cards[0].prompt,'=2+2');
+  assert.equal(result.cards[0].answer,'@value');
+ }
+});

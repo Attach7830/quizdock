@@ -6,7 +6,7 @@ import {WORD_MODES,validateWordDeck,prepareWordQuestion,publicWordQuestion,guess
 import {hasGameplay,newAdventure,createGameWorld,grantGameplayReward,openGameplayChest,resolveGameplayChoice,finishDefaultChoice,publicAdventure,publicPlay,publicWorld} from './gameplay.js';
 import {maybeArcadeEvent} from './arcade-events.js';
 import {gameSettings} from './academy-model.js';
-import {PLAYER_TYPES,roleById} from '../public/js/catalog.js';
+import {GAME_TYPES,PLAYER_TYPES,roleById} from '../public/js/catalog.js';
 import {createRoundMetrics,recordCardAnswer,updateRoundMetrics,roundReport} from './round-metrics.js';
 import { DurableObject } from 'cloudflare:workers';
 import {
@@ -40,7 +40,7 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(request);
-    if (url.pathname === '/api/health') return json({ ok: true, app: 'QuizDock' });
+    if (url.pathname === '/api/health') return json({ ok: true, app: 'Juegos TW' });
     try {
       if (url.pathname === '/api/create' && request.method === 'POST') {
         const data = await bodyOf(request);
@@ -215,7 +215,7 @@ export class QuizRoom extends DurableObject {
   }
   snapshotFor(connection,includeDrawing=false) {
     const room = this.room;
-    if(WORD_MODES.includes(room.mode)&&connection.protocol!==2)return{type:'error',error:'Refresh QuizDock to load the new word and drawing games.',refreshRequired:true};
+    if(WORD_MODES.includes(room.mode)&&connection.protocol!==2)return{type:'error',error:'Refresh Juegos TW to load the new word and drawing games.',refreshRequired:true};
     const players = scoreboard(room.players, room.mode).map(p=>({...p,skin:room.players[p.id].skin||'mint',equipment:cleanEquipment(room.players[p.id].equipment),hangar:room.players[p.id].hangar||null}));
     const shared = {
       type: 'state', pin: room.pin, title: room.title, mode: room.mode, lastArcadeEvent:room.lastArcadeEvent||null,gameplay:publicWorld(room),expedition:publicExpedition(room,room.players[connection.playerId]),expeditionVote:room.settings?.engagement?publicVote(room,room.players[connection.playerId]):null,sketch:publicSketch(room,connection,{history:includeDrawing}),
@@ -313,8 +313,8 @@ export class QuizRoom extends DurableObject {
         const res=await this.env.TEACHER_LIBRARY.get(this.env.TEACHER_LIBRARY.idFromName('teachers')).fetch('https://library.internal/',{method:'POST',body:JSON.stringify({action:'room-source',payload:{owner:room.reportOwner,id:msg.savedListId,revision:msg.listRevision}})});
         if(!res.ok)throw new Error('The selected saved list changed or is unavailable.');const snap=await res.json();room.questions=validateQuestions(snap.questions);room.sourceList={id:snap.listId,revision:snap.listRevision,title:snap.title};room.title=snap.title;
       }
-      if(WORD_MODES.includes(mode)){validateWordDeck(room.questions);if(this.ctx.getWebSockets().some(ws=>{const a=ws.deserializeAttachment();return a?.role==='student'&&a.protocol!==2;}))throw new Error('Some students need to refresh QuizDock before starting a word or drawing game.');}
-      if(mode==='sketch'&&this.onlineIds().length<2)throw new Error('Sketch Relay needs at least two connected students. Word Forge works with one.');
+      if(WORD_MODES.includes(mode)){validateWordDeck(room.questions);if(this.ctx.getWebSockets().some(ws=>{const a=ws.deserializeAttachment();return a?.role==='student'&&a.protocol!==2;}))throw new Error('Some students need to refresh Juegos TW before starting a word or drawing game.');}
+      if(mode==='sketch'&&this.onlineIds().length<2)throw new Error(`${GAME_TYPES.sketch.name} needs at least two connected students. ${GAME_TYPES.word.name} works with one.`);
       for (const [id, p] of Object.entries(room.players)) {
         if(p.deleted){delete room.players[id];continue;}
         room.players[id] = {...newPlayer(id,p.token,p.name,room.questions),accountId:p.accountId||null,email:p.email||null,skin:p.skin||'mint',equipment:cleanEquipment(p.equipment),joinedAt:p.joinedAt,passport:roomPassport(p.passport),hangar:p.hangar||null};
@@ -346,7 +346,7 @@ export class QuizRoom extends DurableObject {
     } else if(msg.type==='adventure-vote'){
       voteExpedition(room,this.requireStudent(att),msg.modifier);
     } else if(msg.type==='word-letter'){
-      const p=this.requireStudent(att);if(room.mode!=='word')throw new Error('Letter clues belong to Word Forge.');const before=p.wordPuzzle?.guesses.length||0;guessWordLetter(room,p,msg.key,msg.letter);if(p.wordPuzzle.guesses.length>before)leagueAction(p);
+      const p=this.requireStudent(att);if(room.mode!=='word')throw new Error(`Letter clues belong to ${GAME_TYPES.word.name}.`);const before=p.wordPuzzle?.guesses.length||0;guessWordLetter(room,p,msg.key,msg.letter);if(p.wordPuzzle.guesses.length>before)leagueAction(p);
     } else if(msg.type==='sketch-guess'){
       const p=this.requireStudent(att);if(room.mode!=='sketch')throw new Error('This is not a drawing round.');const result=submitSketchGuess(room,p,msg.wordId,msg.answer,Date.now(),msg.id);if(!result.duplicate){expeditionAnswer(room,p,result.correct);recordCardAnswer(room.roundMetrics,{playerId:p.id,sequence:p.answered,cardIndex:result.cardIndex,correct:result.correct,typedAnswer:result.typedAnswer,hintsUsed:result.hintsUsed});}tickSketch(room,this.onlineIds());
     } else if(['sketch-clear','sketch-pass','sketch-next'].includes(msg.type)){

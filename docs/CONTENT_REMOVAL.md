@@ -10,7 +10,7 @@ Both actions require the owning teacher's authenticated session and class owners
 
 ## Demo unit
 
-Download [QuizDock-Demo-Unit-Ropa-Gramatica-Cultura.csv](../public/examples/QuizDock-Demo-Unit-Ropa-Gramatica-Cultura.csv), also available from **My lists → Import cards**. The UTF-8 file contains 30 Spanish prompt/answer pairs: 12 vocabulary, 10 grammar and 8 culture, with optional hints and examples. It contains no student data.
+Download [JuegosTW-Demo-Unit-Ropa-Gramatica-Cultura.csv](../public/examples/JuegosTW-Demo-Unit-Ropa-Gramatica-Cultura.csv), also available from **My lists → Import cards**. The UTF-8 file contains 30 Spanish prompt/answer pairs: 12 vocabulary, 10 grammar and 8 culture, with optional hints and examples. It contains no student data.
 
 1. Create a list in **My lists**, import the CSV and save the list.
 2. Create an assignment using that list and choose the class and deadline.

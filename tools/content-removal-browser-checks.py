@@ -16,7 +16,7 @@ def run():
   b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH') or shutil.which('chromium') or None,headless=True,args=['--no-sandbox'])
   tc=b.new_context(ignore_https_errors=True,viewport={'width':1366,'height':768});sc=b.new_context(ignore_https_errors=True,viewport={'width':1366,'height':768});tc.request.get(BASE+'/__test/login?role=teacher');sc.request.get(BASE+'/__test/login?role=student');t,s=tc.new_page(),sc.new_page();errors=[]
   for page in [t,s]:page.on('pageerror',lambda e:errors.append(str(e)))
-  fixture=tc.request.get(BASE+'/__test/fixture').json();file=ROOT/'public/examples/QuizDock-Demo-Unit-Ropa-Gramatica-Cultura.csv';mapping={r['Question Text']:r['Correct Answer'] for r in csv.DictReader(file.read_text(encoding='utf-8-sig').splitlines())}
+  fixture=tc.request.get(BASE+'/__test/fixture').json();file=ROOT/'public/examples/JuegosTW-Demo-Unit-Ropa-Gramatica-Cultura.csv';mapping={r['Question Text']:r['Correct Answer'] for r in csv.DictReader(file.read_text(encoding='utf-8-sig').splitlines())}
   t.goto(BASE+'/library.html');t.locator('[data-do=new]').first.click();t.wait_for_selector('#list-title');t.locator('[data-do=import]').first.click()
   with t.expect_download() as download:t.locator('#import-dialog a[download]').click()
   check(Path(download.value.path()).read_bytes()==file.read_bytes(),'demo download is the exact UTF-8 uploadable unit')

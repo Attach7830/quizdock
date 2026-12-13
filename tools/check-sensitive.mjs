@@ -5,7 +5,7 @@ const rules={privateKey:/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/
 let findings=[];
 for(const file of execFileSync('git',['ls-files','-z'],{encoding:'utf8'}).split('\0').filter(Boolean)){
  if(/(^|\/)(\.env(?:\..*)?|\.dev\.vars(?:\..*)?|[^/]+\.pem)$/.test(file))findings.push({file,rule:'credentialFile'});
- if(/(^|\/)QuizDock-(?:backup-[^/]+|my-data|practice-results|round-[^/]+|\d{6}-round-\d+)\.(?:json|csv)$/i.test(file))findings.push({file,rule:'studentExportFile'});
+ if(/(^|\/)(?:QuizDock|JuegosTW)-(?:backup-[^/]+|my-data|practice-results|round-[^/]+|\d{6}-round-\d+)\.(?:json|csv)$/i.test(file))findings.push({file,rule:'studentExportFile'});
  if(!fs.existsSync(file))continue;
  const content=fs.readFileSync(file,'utf8');
  for(const [rule,pattern]of Object.entries(rules)){const match=pattern.exec(content);if(match)findings.push({file,rule,line:content.slice(0,match.index).split('\n').length});}

@@ -40,7 +40,7 @@ with sync_playwright() as p:
   student.wait_for_timeout(20)
  def sent(page,kind):return page.evaluate('(kind)=>sent.filter(m=>m.type===kind).at(-1)',kind)
  deliver(initial)
- names=dict(treasure='Treasure Quest',fishing='Fishing Frenzy',battle='Battle Arena',factory='Factory Tycoon')
+ names=dict(treasure='Driftbay Vaults',fishing='Moonhook Shoals',battle='Shoreglass Duels',factory='Brass Gull Works')
  round_no=0
  for before in names:
   for after in names:

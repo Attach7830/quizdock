@@ -6,7 +6,7 @@ import {createAssignmentCrossword,crosswordCandidates} from '../src/assignment-c
 import {connectedWordGroups} from '../src/crossword-builder.js';
 
 test('downloadable demo imports all categories and generates a single connected three-axis assignment puzzle',()=>{
- const file=fs.readFileSync(new URL('../public/examples/QuizDock-Demo-Unit-Ropa-Gramatica-Cultura.csv',import.meta.url),'utf8'),parsed=parseImport(file);
+ const file=fs.readFileSync(new URL('../public/examples/JuegosTW-Demo-Unit-Ropa-Gramatica-Cultura.csv',import.meta.url),'utf8'),parsed=parseImport(file);
  assert.deepEqual(parsed.errors,[]);assert.deepEqual(parsed.warnings,[]);assert.equal(parsed.cards.length,30);
  assert.deepEqual(Object.fromEntries(['vocabulary','grammar','culture'].map(k=>[k,parsed.cards.filter(c=>c.category===k).length])),{vocabulary:12,grammar:10,culture:8});
  assert.equal(compileQuestions({title:'Demo',cards:parsed.cards}).length,30);assert.equal(connectedWordGroups(crosswordCandidates(parsed.cards))[0].length,30);

@@ -434,3 +434,5 @@ body.game-body .phase-shell .game-top>[data-act=game-details]{padding:8px}
 @media(max-height:500px){body.game-body .phase-shell .word-prompt>.forge-meter .forge-stage{display:none}body.game-body .phase-shell .word-prompt>.forge-meter .forge-relic{height:24px}body.game-body .phase-shell .word-help{display:none}}
 @media(max-height:500px){body.game-body .phase-shell .word-prompt>.word-slots,body.game-body .phase-shell .word-prompt>.word-ink,body.game-body .phase-shell .word-prompt>.eyebrow{display:none}body.game-body .phase-shell .word-prompt>.forge-meter{padding:3px 8px}body.game-body .phase-shell .word-screen .question-image{height:35px}}
 @media(max-height:400px) and (max-width:539px){body.game-body .phase-shell .word-screen:has(#live-word-answer:focus) .word-prompt>.forge-meter{display:none}}
+
+body.game-body .phase-shell .game-top .wordmark img{display:block;width:100%;height:100%;object-fit:contain}

@@ -117,7 +117,7 @@ export function grantAnswerReward(room, player) {
     player.score = player.cash;
     return { text: `Factory profits! +$${earned}`, points: earned };
   }
-  // In Battle Arena points reflect accuracy and streaks. Hit opponents separately.
+  // In Shoreglass Duels points reflect accuracy and streaks. Hit opponents separately.
   const points = 60 + Math.min(player.streak * 10, 50);
   player.score += points;
   const targets = Object.values(room.players).filter(p => p.id !== player.id);

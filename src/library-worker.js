@@ -10,10 +10,10 @@ const failure=(error,status)=>new Response(JSON.stringify({error}),{status,heade
 const token=request=>(request.headers.get('cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith('__Host-quizdock-library='))?.slice('__Host-quizdock-library='.length)||'';
 async function payload(request,limit=150000){if(Number(request.headers.get('content-length')||0)>limit)throw new Error('Request exceeds 150 KB.');const s=await request.text();if(new TextEncoder().encode(s).length>limit)throw new Error('Request exceeds 150 KB.');const d=JSON.parse(s);if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('JSON object required.');return d;}
 function call(env,request,action,data){return env.TEACHER_LIBRARY.get(env.TEACHER_LIBRARY.idFromName('teachers')).fetch('https://library.internal/',{method:'POST',body:JSON.stringify({action,payload:data,token:token(request),ip:request.headers.get('CF-Connecting-IP')||'local'})});}
-function check(request,url){if(request.headers.get('origin')!==url.origin)return failure('Open QuizDock directly to send this request.',403);if(!request.headers.get('content-type')?.toLowerCase().startsWith('application/json'))return failure('JSON required.',415);return null;}
+function check(request,url){if(request.headers.get('origin')!==url.origin)return failure('Open Juegos TW directly to send this request.',403);if(!request.headers.get('content-type')?.toLowerCase().startsWith('application/json'))return failure('JSON required.',415);return null;}
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url);
- if(url.pathname==='/api/health'&&request.method==='GET')return Response.json({ok:!!env.TEACHER_LIBRARY&&!!env.ROOMS,app:'QuizDock',release:RELEASE},{headers:{'cache-control':'no-store'}});
+ if(url.pathname==='/api/health'&&request.method==='GET')return Response.json({ok:!!env.TEACHER_LIBRARY&&!!env.ROOMS,app:'Juegos TW',release:RELEASE},{headers:{'cache-control':'no-store'}});
  const match=url.pathname.match(/^\/api\/(library|academy|data)\/([a-z-]+)$/);
  if(match){if(request.method!=='POST')return failure('POST required.',405);const bad=check(request,url);if(bad)return bad;
   if(!(match[1]==='library'?libraryActions:match[1]==='data'?new Set(DATA_ACTIONS):academyActions).has(match[2]))return failure('Unknown endpoint.',404);

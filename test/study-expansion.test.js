@@ -69,7 +69,7 @@ test('focus epochs discard background intervals and stale heartbeat replies with
  await beat(true,true,0);now+=10000;assert.equal((await beat(true,true,0)).body.progress.seconds,10);now+=6000;await beat(false,false,1);now+=10000;await beat(false,true,2);await beat(true,true,2);now+=10000;assert.equal((await beat(true,true,2)).body.progress.seconds,20);now+=10000;assert.equal((await beat(true,true,0)).body.progress.seconds,20);now+=30000;assert.equal((await beat(true,true,2)).body.progress.seconds,20);
  }finally{Date.now=old;}
 });
-test('Word Forge assignment clues do not count as answers or narrow the assignment; final typed input uses normal grading',async()=>{
+test('Starlit Spellers assignment clues do not count as answers or narrow the assignment; final typed input uses normal grading',async()=>{
  const f=await setup(),a=(await f.call('create-assignment',{classId:f.course.id,listId:f.listId,dueLocal:'2026-12-18T23:59',rules:{minMinutes:0,minCards:1,minAccuracy:0}})).body.assignment,p=(await f.call('practice-open',{assignmentId:a.id},f.studentToken)).body;
  const clue=await f.call('practice-letter',{assignmentId:a.id,lease:p.lease,questionKey:p.question.key,letter:'a'},f.studentToken);assert.equal(clue.body.progress.answered,0);assert.equal(clue.body.assignment.cardCount,4);assert.deepEqual(clue.body.word.guesses,['a']);assert.equal(clue.body.question.key,p.question.key);
  const card=f.cards.find(c=>c.id===p.question.cardId),answer=card.answer==='tight; narrow'?'tight':card.answer;
@@ -81,7 +81,7 @@ test('hotkeys validate custom sequences, reject collisions and browser-reserved 
  assert.deepEqual(loadShortcutSettings({getItem:()=>'{broken'}),SHORTCUT_DEFAULTS);assert.equal(eventShortcut({key:'Enter',ctrlKey:true}),'Ctrl+Enter');assert.equal(eventShortcut({key:' ',shiftKey:false}),'Space');
  const descriptor=Object.getOwnPropertyDescriptor(globalThis,'localStorage');try{Object.defineProperty(globalThis,'localStorage',{configurable:true,get(){throw new Error('Browser storage blocked');}});assert.deepEqual(loadShortcutSettings(),SHORTCUT_DEFAULTS);}finally{if(descriptor)Object.defineProperty(globalThis,'localStorage',descriptor);else delete globalThis.localStorage;}
 });
-test('solo game creation is private, excludes Sketch Relay, and never exposes a host token',async()=>{
+test('solo game creation is private, excludes Inkport Relay, and never exposes a host token',async()=>{
  const f=await setup();const rooms=new Map();const e={...env,TEACHER_LIBRARY:namespace(f.service),ROOMS:{idFromName:n=>n,get(n){if(!rooms.has(n)){const c=context(),r=new QuizRoom(c,e);rooms.set(n,{fetch:async(...args)=>{await c.boot;return r.fetch(typeof args[0]==='string'?new Request(args[0],args[1]):args[0]);},r,c});}return rooms.get(n);}}};
  const req=mode=>new Request('https://q.test/api/solo',{method:'POST',headers:{origin:'https://q.test','content-type':'application/json',cookie:'__Host-quizdock-library='+f.studentToken},body:JSON.stringify({classId:f.course.id,listId:f.listId,mode,category:'vocabulary'})});
  assert.equal((await gateway.fetch(req('sketch'),e)).status,400);

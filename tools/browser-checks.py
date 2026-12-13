@@ -123,7 +123,7 @@ def run():
     r=json.loads(http('/api/room/'+pin+'/join',{},COOKIES['student'])['body']);student_session={'role':'student','pin':pin,'token':r['playerToken'],'playerId':r['playerId']}
     g=page_for(b,'app.js','student',(390,844),student_session);g.wait_for_selector('.game-shell')
     t.locator('[data-act=start]').click();g.wait_for_selector('.answer')
-    check('Treasure Quest' in g.locator('.player-hud h1').inner_text(),'class game reaches student')
+    check('Driftbay Vaults' in g.locator('.player-hud h1').inner_text(),'class game reaches student')
     home_check=page_for(b,'academy-ui.js','student',(390,844))
     check(home_check.locator('a[href*="play.html?join="]').count()==1,'student homepage lists teacher class game')
     home_check.close()
@@ -173,7 +173,7 @@ def run():
         if mode=='fishing':g.locator('[data-act=game-menu]').click();g.locator('[data-act=stats]').click()
         t.locator('[data-act=end]').click();t.wait_for_selector('[data-act=start]');t.locator('#round-mode').select_option(mode);t.locator('[data-act=start]').click()
         g.wait_for_timeout(300)
-        title={'treasure':'Treasure Quest','fishing':'Fishing Frenzy','battle':'Battle Arena','factory':'Factory Tycoon','rally':'Sky Rally','keep':'Crystal Keep'}[mode]
+        title={'treasure':'Driftbay Vaults','fishing':'Moonhook Shoals','battle':'Shoreglass Duels','factory':'Brass Gull Works','rally':'Galegate Rally','keep':'Prism Pier Patrol'}[mode]
         check(title==g.locator('.player-hud h1').inner_text(),f'{mode} switches without rejoin')
         if mode=='fishing':check(not g.locator('#dialog').is_visible(),'new round closes mobile Stats panel')
         if mode in ['rally','keep']:

@@ -26,7 +26,7 @@ test('typed screen keeps the answer primary; the complete alphabet is only offer
  assert.equal(wordQuestionMarkup({...q,text:'<script>alert(1)</script>'}).includes('<script>'),false);
 });
 
-test('Word Forge adventure shows one explained helper and keeps automatic bosses and bonuses in a closed section',()=>{
+test('Starlit Spellers adventure shows one explained helper and keeps automatic bosses and bonuses in a closed section',()=>{
  const state={activity:'crossword',crossword:{rows:1,cols:1,cells:[{active:true,row:0,col:0,number:1,value:'',indices:[0]}],entries:[{number:1,direction:'across',clue:'house',length:4,active:true}]},chain:0,rooms:1,seals:3,recipes:0,guardian:{name:'The constellation keeper',phase:2,defeated:0,hp:54,max:90}};
  const p={adventure:{solved:3},question:{activity:{kind:'crossword'}}},html=wordAdventure(state,2,p);
  assert.match(html,/data-word-helper="crossword"/);assert.match(html,/You do not click or type into the grid/);assert.match(html,/<details class="word-extra-challenge"><summary>/);assert.match(html,/automatic class boss/);assert.match(html,/remaining health/);assert.doesNotMatch(html,/Escape chain|No example attached/);assert.match(html,/Change helper · Crossword/);assert.match(html,/Return to my typed answer/);

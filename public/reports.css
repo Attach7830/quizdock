@@ -3,3 +3,14 @@
 @media(max-width:760px){.report-layout{grid-template-columns:1fr;padding:0 16px;margin-top:10px}.report-sidebar{position:static}.report-sidebar h2{font-size:27px}.report-sidebar h2 br{display:none}#round-history{display:flex;gap:8px;overflow:auto;padding-bottom:8px}.round-history-item{min-width:220px;max-width:250px}.report-kpis{grid-template-columns:repeat(2,1fr)}.report-kpi{padding:15px}.report-kpi strong{font-size:26px}.report-highlights{gap:12px}.report-table-card{padding:13px}.report-heading h1{font-size:32px}.report-tools .btn{font-size:12px;padding:11px}.report-empty{padding:30px 18px}.live-card-columns{grid-template-columns:1fr}.card-detail-stats{padding:14px 8px}.card-detail-stats strong{font-size:22px}}
 
 .report-scroll-hint{display:none;font-size:11px;color:var(--muted);margin:0 0 10px}@media(max-width:760px){.report-scroll-hint{display:block}}
+
+.brand .brand-tile{display:block;flex:none;border-radius:8px}
+.library-top .brand{white-space:nowrap;color:#eef5ff}
+.library-top,.library-top nav{flex-wrap:wrap}
+@media(max-width:640px){
+ .library-top{gap:14px}
+ .library-top nav{width:100%;gap:6px}
+ .library-top nav .btn{padding:9px 8px;font-size:12px}
+ .library-top .keyboard-help-button{min-width:32px;padding:6px}
+ .library-top .keyboard-help-button span{display:none}
+}

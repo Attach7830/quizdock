@@ -14,3 +14,11 @@ QuizDock-practice-results.csv
 QuizDock-round-*.json
 QuizDock-round-*.csv
 QuizDock-*-round-*.csv
+
+# Juegos TW exports, retaining the exclusions for earlier versions.
+JuegosTW-backup-*.json
+JuegosTW-my-data.json
+JuegosTW-practice-results.csv
+JuegosTW-round-*.json
+JuegosTW-round-*.csv
+JuegosTW-*-round-*.csv

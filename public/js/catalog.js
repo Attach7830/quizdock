@@ -1,13 +1,13 @@
 // Public presentation data. Purchases and game rules are enforced by the server.
 export const GAME_TYPES = {
- treasure:{name:'Treasure Quest',icon:'◆',description:'Bank a haul, explore ruins, or risk a corsair chest.',unit:'coins'},
- fishing:{name:'Fishing Frenzy',icon:'≈',description:'Explore waters, discover species, and complete collections.',unit:'points'},
- battle:{name:'Battle Arena',icon:'ϟ',description:'Strike, guard, and charge in a tactical arena.',unit:'points'},
- factory:{name:'Factory Tycoon',icon:'▦',description:'Build production lines and fulfill orders.',unit:'net worth'},
- rally:{name:'Sky Rally',icon:'➤',description:'Choose your plane, read the wind, and manage boost.',unit:'distance'},
- keep:{name:'Crystal Keep',icon:'⬡',description:'Defend a shared crystal with towers and team attacks.',unit:'energy'},
- word:{name:'Word Forge',icon:'✦',description:'Decode vocabulary with letter clues and typed answers.',unit:'points'},
- sketch:{name:'Sketch Relay',icon:'✎',description:'Take turns drawing while classmates guess with letter clues.',unit:'points'}
+ treasure:{name:'Driftbay Vaults',icon:'◆',description:'Bank a haul, explore ruins, or risk a corsair chest.',unit:'coins'},
+ fishing:{name:'Moonhook Shoals',icon:'≈',description:'Explore waters, discover species, and complete collections.',unit:'points'},
+ battle:{name:'Shoreglass Duels',icon:'ϟ',description:'Strike, guard, and charge in a tactical arena.',unit:'points'},
+ factory:{name:'Brass Gull Works',icon:'▦',description:'Build production lines and fulfill orders.',unit:'net worth'},
+ rally:{name:'Galegate Rally',icon:'➤',description:'Choose your plane, read the wind, and manage boost.',unit:'distance'},
+ keep:{name:'Prism Pier Patrol',icon:'⬡',description:'Defend a shared crystal with towers and team attacks.',unit:'energy'},
+ word:{name:'Starlit Spellers',icon:'✦',description:'Decode vocabulary with letter clues and typed answers.',unit:'points'},
+ sketch:{name:'Inkport Relay',icon:'✎',description:'Take turns drawing while classmates guess with letter clues.',unit:'points'}
 };
 export const PLAYER_TYPES = {
  rally:[

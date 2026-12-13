@@ -42,7 +42,7 @@
   },
   "vars": {
     "GOOGLE_CLIENT_ID": "544077726024-gnbg8fehleu46g18runac2tiddtdrckp.apps.googleusercontent.com",
-    "EMAIL_FROM": "QuizDock <no-reply@srtw.win>"
+    "EMAIL_FROM": "Juegos TW <no-reply@srtw.win>"
   },
   "workers_dev": true,
   "routes": [

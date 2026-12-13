@@ -123,7 +123,7 @@ export class TeacherLibrary extends DurableObject {
       const key='code:'+owner,old=await this.store.get(key);ensure(!old||now-old.createdAt>=60000,'Wait one minute before requesting another code.',429);
       await this.rate('email:'+owner,5);await this.rate('all-email',100,DAY);
       const challenge=uid(),code=randomCode();await this.store.put(key,{email,owner,challenge,digest:await codeDigest(this.config.RESEND_API_KEY,challenge,code),tries:0,createdAt:now,expiresAt:now+600000});
-      return {key,challenge,mail:{from:this.config.EMAIL_FROM,to:[email],subject:'Your QuizDock teacher sign-in code',text:`Your QuizDock code is ${code}. It expires in 10 minutes. Do not share this code. If you did not request it, ignore this message.`}};
+      return {key,challenge,mail:{from:this.config.EMAIL_FROM,to:[email],subject:'Your Juegos TW teacher sign-in code',text:`Your Juegos TW code is ${code}. It expires in 10 minutes. Do not share this code. If you did not request it, ignore this message.`}};
     }
     if(action==='login-verify'){
       ensure(this.ready(),'Teacher sign-in is not configured.',503);

@@ -1,9 +1,10 @@
+import {GAME_TYPES} from './catalog.js';
 // Decorative, client-only effects. Server snapshots remain the source of truth.
 const SCORE = { treasure: 'coins', fishing: 'score', battle: 'score', factory: 'cash' };
 const LABELS = {
   treasure: ['Treasure cove', 'Answer correctly, then choose a chest.'],
   fishing: ['At the fishing hole', 'A correct answer reels in a fish.'],
-  battle: ['Battle arena', 'Answer correctly to launch an attack.'],
+  battle: [GAME_TYPES.battle.name, 'Answer correctly to launch an attack.'],
   factory: ['On the factory floor', 'Answer questions to fund your machines.']
 };
 
@@ -39,7 +40,6 @@ const ART = {
 };
 const fmt = n => Math.abs(n).toLocaleString('en-US');
 const roundKey = state => state ? `${state.pin}:${state.roundNumber || 0}:${state.startedAt || 0}:${state.mode}` : null;
-const MODE_NAMES = { treasure: 'Treasure Quest', fishing: 'Fishing Frenzy', battle: 'Battle Arena', factory: 'Factory Tycoon' };
 
 export function createGameAnimations() {
   const media = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -116,9 +116,9 @@ export function createGameAnimations() {
       stage.className = 'game-scene';
       stage.dataset.mode = mode;
       stage.dataset.round = String(state.roundNumber || 1);
-      stage.setAttribute('aria-label', `${MODE_NAMES[mode] || 'Game'} animation`);
+      stage.setAttribute('aria-label', `${GAME_TYPES[mode]?.name || 'Game'} animation`);
       stage.innerHTML = `<div class="scene-toolbar"><span class="scene-kicker"></span><button type="button" class="motion-toggle" aria-label="Decorative game animations"></button></div><div class="scene-world" aria-hidden="true"><div class="scene-art">${ART[mode] || ''}</div></div><p class="scene-caption" role="status" aria-live="polite" aria-atomic="true"></p>`;
-      find('.scene-kicker').textContent = MODE_NAMES[mode] || 'QuizDock';
+      find('.scene-kicker').textContent = GAME_TYPES[mode]?.name || 'Juegos TW';
       sceneResize?.observe(find('.scene-world'));
       find('.scene-caption').textContent = (LABELS[mode] || LABELS.treasure)[1];
       find('.motion-toggle').addEventListener('click', () => {
@@ -220,7 +220,7 @@ export function createGameAnimations() {
     } else if (event.type === 'hit') {
       caption('You were hit! Keep answering to fight back.');
       animate(find('.fighter-you'), [{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)', offset: .4 }, { transform: 'translateX(0)' }], { duration: 300 });
-    } else if (event.type === 'start') caption(`Round ${state.roundNumber || 1} · ${MODE_NAMES[mode]} — game on!`);
+    } else if (event.type === 'start') caption(`Round ${state.roundNumber || 1} · ${GAME_TYPES[mode]?.name} — game on!`);
   }
   media.addEventListener('change', updatePreference);
   document.addEventListener('visibilitychange', () => { if (document.hidden) clearMotion(); else syncIdle(); });

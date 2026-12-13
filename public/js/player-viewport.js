@@ -1,3 +1,4 @@
+import {GAME_TYPES} from './catalog.js';
 // Player-only presentation. Fullscreen never reconnects a player or changes game state.
 export function createPlayerViewport(notify = () => {}) {
   const doc = document, html = doc.documentElement;
@@ -5,7 +6,6 @@ export function createPlayerViewport(notify = () => {}) {
   let active = false, statsOpen = false, ownedFullscreen = false, pending = false;
   let previousQuestion = null, previousRound = null, rememberedFocus = null;
   let questionScroll = 0, statsScroll = 0;
-  const names = {treasure:'Treasure Quest',fishing:'Fishing Frenzy',battle:'Battle Arena',factory:'Factory Tycoon'};
   const find = selector => doc.querySelector(selector);
   const fullscreenElement = () => doc.fullscreenElement || doc.webkitFullscreenElement;
   const nativeSupported = () => (html.requestFullscreen && doc.fullscreenEnabled !== false) || (html.webkitRequestFullscreen && doc.webkitFullscreenEnabled !== false);
@@ -116,15 +116,15 @@ export function createPlayerViewport(notify = () => {}) {
       if (active && state) {
         const title = find('.player-heading .room-title');
         if (title) {
-          title.textContent = names[state.mode] || 'QuizDock';
-          title.title = `${names[state.mode] || 'QuizDock'} · ${state.title || ''}`;
+          title.textContent = GAME_TYPES[state.mode]?.name || 'Juegos TW';
+          title.title = `${GAME_TYPES[state.mode]?.name || 'Juegos TW'} · ${state.title || ''}`;
           const setTitle = doc.createElement('span');
           setTitle.className = 'player-set-title'; setTitle.textContent = state.title || '';
           title.parentElement.querySelector('.player-set-title')?.remove();
           title.after(setTitle);
         }
         if (previousRound && round !== previousRound && state.status === 'playing') {
-          notify(`Now playing ${names[state.mode] || 'QuizDock'} · Round ${state.roundNumber || 1}`);
+          notify(`Now playing ${GAME_TYPES[state.mode]?.name || 'Juegos TW'} · Round ${state.roundNumber || 1}`);
           statsScroll = 0;
         }
       }

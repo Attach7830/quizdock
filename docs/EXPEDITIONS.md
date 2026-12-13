@@ -1,4 +1,4 @@
-# QuizDock expeditions
+# Juegos TW expeditions
 
 This update extends the existing games, accounts, lists and reports. It keeps the six existing multiple-choice games and the separate typed Word Forge and Sketch Relay modes. Questions still use shuffled passes. The Adventure button opens optional maps and choices; question, answer and drawing controls keep the existing viewport layout.
 

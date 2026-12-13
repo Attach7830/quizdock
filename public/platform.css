@@ -192,3 +192,13 @@
 .player-label{display:inline-flex;align-items:center;gap:10px;min-width:0;max-width:100%;vertical-align:middle}.player-label .avatar{width:34px;height:38px;flex:0 0 34px;margin:3px 0}.player-label-text{min-width:0;overflow-wrap:anywhere;line-height:1.35}.live-player{gap:7px}.live-player .player-label{gap:7px}.leader .player-label{flex:1;min-width:0}.leader-rank{flex:none;min-width:17px;font-size:12px;color:#b4c7dc}.leader>b{flex:none}@media(max-width:600px){.player-label{gap:8px}.player-label .avatar{width:30px;height:34px;flex-basis:30px}}
 /* Student homepage assignment summary; graded practice keeps its own workspace. */
 .home-assignments{margin-top:24px;min-width:0}.home-assignments>.panel-title{flex-wrap:wrap;gap:12px}.home-assignments>.muted{font-size:14px;line-height:1.6}.home-assignment-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}.home-assignment-list:empty{display:none}.home-assignment-list>.assignment{min-width:0;padding:18px;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--panel2)}.home-assignment-list .row{flex-wrap:wrap}.home-assignment-list h3{overflow-wrap:anywhere}.home-assignment-list .task-meta{flex-wrap:wrap}.assignment-credit{font-size:13px;color:var(--mint);line-height:1.6;margin:10px 0}.assignment-credit.late-credit{color:var(--gold)}.practice-earned-credit{color:var(--mint);font-size:20px;margin:12px 0}.course-semester{overflow-wrap:anywhere}@media(max-width:700px){.home-assignment-list{grid-template-columns:minmax(0,1fr)}.home-assignments{padding:16px}.home-assignment-list>.assignment{padding:14px}}
+
+
+/* Public introduction and product mark */
+.wordmark .brand-tile { flex: none; border-radius: 25%; }
+.intro-links { display:flex; align-items:center; gap:12px 18px; flex-wrap:wrap; margin-top:22px; }
+.intro-links .demo-cta { display:inline-flex; align-items:center; justify-content:center; gap:9px; text-decoration:none; }
+.intro-links .demo-cta span { font-size:.8em; }
+@media(max-width:480px){.intro-links{margin-top:16px;gap:10px}.intro-links .demo-cta{font-size:14px;padding:11px 14px}}
+.wordmark { white-space:nowrap; }
+.login-panel h2 { text-wrap:balance; }

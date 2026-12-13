@@ -53,7 +53,7 @@ for(const mode of ['treasure','fishing','battle','factory','rally','keep','word'
  const report=roundReport(f.room.room.roundMetrics);assert.equal(report.summary.attempts,12);assert.ok(report.cards.every(c=>c.attempts===3&&c.incorrect===3));
  const saved=structuredClone(player.current),restored=new QuizRoom(f.ctx,{});await f.ctx.boot;assert.deepEqual(restored.room.players[player.id].current,saved);
 });
-test('Sketch Relay shuffles shared word passes independently of the rotating artist',async()=>{
+test('Inkport Relay shuffles shared word passes independently of the rotating artist',async()=>{
  const f=await roomFixture('sketch'),first=f.room.room.sketch.artistId,artists=[first,f.students.find(s=>s.playerId!==first).playerId];let previous=-1;
  for(let pass=0;pass<3;pass++){
   const seen=[];

@@ -1,4 +1,4 @@
-# QuizDock deployment settings
+# Juegos TW deployment settings
 
 The classroom release is ordinary editable source. The previous `.cjs` installers are obsolete.
 

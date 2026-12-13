@@ -33,7 +33,7 @@ def word_prompt_variants(browser,source):
   matrix(page,'word-'+case['id']+'-prompt')
   page.set_viewport_size({'width':320,'height':460});check(page.locator('.word-clues-open').is_visible() and not page.locator('.word-prompt>.word-slots').is_visible() and not page.locator('.word-ink').is_visible(),'short phone keeps the '+case['id']+' prompt and answer clear with optional clues in the popup')
   if case['id']=='image':
-   page.set_viewport_size({'width':320,'height':568});check(page.locator('.word-clues-open').is_visible() and not page.locator('.word-entry>.word-keyboard').is_visible(),'illustrated Word Forge keeps letter clues available in the existing popup on a short phone')
+   page.set_viewport_size({'width':320,'height':568});check(page.locator('.word-clues-open').is_visible() and not page.locator('.word-entry>.word-keyboard').is_visible(),'illustrated Starlit Spellers keeps letter clues available in the existing popup on a short phone')
  ctx.close()
 def answer(page,correct=True):
  text=page.locator('.phase-heading').first.inner_text();expected={'How do you say “to learn”?':'aprender','He spoke yesterday.':'habló','Look at the picture. ¿Qué ves?':'una casa'}.get(text,'una biblioteca');page.wait_for_timeout(500)
@@ -66,13 +66,13 @@ def run():
    matrix(s,mode+'-reward')
    if mode=='treasure':desktop_chests(s);s.keyboard.press('Space');s.wait_for_selector('[data-act=next]');dismiss(s);matrix(s,'treasure-opened')
    if mode=='word':
-    s.locator('[data-act=next]').click();s.wait_for_selector('#live-word-answer');word_prompt_variants(browser,s);s.set_viewport_size({'width':390,'height':340});s.locator('#live-word-answer').focus();s.locator('#live-word-answer').fill('saved draft');fit(s,'Word Forge with software keyboard space')
+    s.locator('[data-act=next]').click();s.wait_for_selector('#live-word-answer');word_prompt_variants(browser,s);s.set_viewport_size({'width':390,'height':340});s.locator('#live-word-answer').focus();s.locator('#live-word-answer').fill('saved draft');fit(s,'Starlit Spellers with software keyboard space')
    t.locator('[data-act=pause]').click();s.wait_for_selector('[data-player-view=paused]');matrix(s,mode+'-paused');t.locator('[data-act=resume]').click();
-   if mode=='word':s.wait_for_selector('#live-word-answer');check(s.locator('#live-word-answer').input_value()=='saved draft','pausing Word Forge preserves the unsubmitted typed answer')
+   if mode=='word':s.wait_for_selector('#live-word-answer');check(s.locator('#live-word-answer').input_value()=='saved draft','pausing Starlit Spellers preserves the unsubmitted typed answer')
    t.locator('[data-act=end]').click();t.wait_for_selector('[data-act=start]');matrix(s,mode+'-finished')
   t.locator('#round-mode').select_option('sketch');t.locator('[data-act=start]').click();s.wait_for_selector('.drawing-canvas');o.wait_for_selector('.drawing-canvas');artist,guesser=(s,o) if s.locator('.drawing-tools').is_visible() else (o,s)
-  matrix(artist,'sketch-artist');matrix(guesser,'sketch-guesser');guesser.set_viewport_size({'width':390,'height':340});guesser.locator('#sketch-guess-input').focus();fit(guesser,'Sketch Relay with software keyboard space')
-  guesser.locator('#sketch-guess-input').fill('saved guess');t.locator('[data-act=pause]').click();matrix(guesser,'sketch-paused');t.locator('[data-act=resume]').click();guesser.wait_for_selector('.sketch-guess-form:not([hidden])');check(guesser.locator('#sketch-guess-input').input_value()=='saved guess','pausing Sketch Relay preserves the unsubmitted guess');word=artist.locator('[data-artist-word]').inner_text().split(': ',1)[1];guesser.locator('#sketch-guess-input').fill(word);guesser.locator('#sketch-guess-input').press('Enter');guesser.wait_for_selector('[data-artist-word]:visible');matrix(guesser,'sketch-solved')
+  matrix(artist,'sketch-artist');matrix(guesser,'sketch-guesser');guesser.set_viewport_size({'width':390,'height':340});guesser.locator('#sketch-guess-input').focus();fit(guesser,'Inkport Relay with software keyboard space')
+  guesser.locator('#sketch-guess-input').fill('saved guess');t.locator('[data-act=pause]').click();matrix(guesser,'sketch-paused');t.locator('[data-act=resume]').click();guesser.wait_for_selector('.sketch-guess-form:not([hidden])');check(guesser.locator('#sketch-guess-input').input_value()=='saved guess','pausing Inkport Relay preserves the unsubmitted guess');word=artist.locator('[data-artist-word]').inner_text().split(': ',1)[1];guesser.locator('#sketch-guess-input').fill(word);guesser.locator('#sketch-guess-input').press('Enter');guesser.wait_for_selector('[data-artist-word]:visible');matrix(guesser,'sketch-solved')
   check(not errors,'all eight modes have no uncaught browser errors');browser.close()
  print(json.dumps({'checks':len(RESULTS),'passed':sum(r['passed'] for r in RESULTS)},indent=2))
 if __name__=='__main__':

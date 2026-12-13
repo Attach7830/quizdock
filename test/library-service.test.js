@@ -3,7 +3,7 @@ import {TeacherLibrary} from '../src/library-service.js';import worker from '../
 import {ListRepository,hash} from '../src/library-domain.js';
 import {validateCard} from '../public/js/list-model.js';
 import {context,internal,namespace} from './memory-runtime.js';
-const env={TEACHER_EMAILS:'teacher@example.com, other@example.com',RESEND_API_KEY:'test-email-secret',EMAIL_FROM:'QuizDock <teacher@example.com>'};
+const env={TEACHER_EMAILS:'teacher@example.com, other@example.com',RESEND_API_KEY:'test-email-secret',EMAIL_FROM:'Juegos TW <teacher@example.com>'};
 const list=()=>({title:'Saved list',description:'',cards:[validateCard({prompt:'hola',answer:'hello'}),validateCard({prompt:'adiós',answer:'goodbye'})]});
 async function setup(email='teacher@example.com'){const ctx=context(),service=new TeacherLibrary(ctx,env),owner=await hash(email),token=crypto.randomUUID();await ctx.storage.put('session:'+await hash(token),{owner,email,expiresAt:Date.now()+100000});return {ctx,service,owner,token};}
 async function action(service,name,payload={},token=''){const r=await service.fetch(internal(name,payload,token));return {status:r.status,body:await r.json(),headers:r.headers};}

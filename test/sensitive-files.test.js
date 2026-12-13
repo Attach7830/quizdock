@@ -10,7 +10,7 @@ test('repository guard allows public OAuth identifiers and blocks credential fil
  try{
   execFileSync('git',['init'],{cwd:dir,stdio:'ignore'});fs.writeFileSync(path.join(dir,'public-config.js'),'export const client="123.public.apps.googleusercontent.com";');execFileSync('git',['add','public-config.js'],{cwd:dir});
   assert.equal(spawnSync(process.execPath,[guard],{cwd:dir,encoding:'utf8'}).status,0);
-  const fake='re_'+'x'.repeat(40);fs.writeFileSync(path.join(dir,'unsafe.js'),`const key="${fake}";`);fs.writeFileSync(path.join(dir,'.env'),'EXAMPLE=placeholder');fs.writeFileSync(path.join(dir,'QuizDock-my-data.json'),'{}');execFileSync('git',['add','.'],{cwd:dir});
+  const fake='re_'+'x'.repeat(40);fs.writeFileSync(path.join(dir,'unsafe.js'),`const key="${fake}";`);fs.writeFileSync(path.join(dir,'.env'),'EXAMPLE=placeholder');fs.writeFileSync(path.join(dir,'JuegosTW-my-data.json'),'{}');execFileSync('git',['add','.'],{cwd:dir});
   const result=spawnSync(process.execPath,[guard],{cwd:dir,encoding:'utf8'});assert.equal(result.status,1);assert.match(result.stderr,/resendKey/);assert.match(result.stderr,/credentialFile/);assert.match(result.stderr,/studentExportFile/);assert.ok(!result.stderr.includes(fake));
  }finally{fs.rmSync(dir,{recursive:true,force:true});}
 });

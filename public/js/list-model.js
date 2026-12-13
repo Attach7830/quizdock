@@ -95,7 +95,7 @@ function cell(row,index){return index<0?'':text(row[index]);}
 function unprotect(s,protectedText){return protectedText && /^'[=+\-@\t\r]/.test(s)?s.slice(1):s;}
 function cardFromRow(row,headers,sourceLine) {
   const get=(...names)=>cell(row,findHeader(headers,names));
-  const protectedText=get('QuizDock Safe Text')==='yes';
+  const protectedText=get('Juegos TW Safe Text','QuizDock Safe Text')==='yes';
   const read=(...names)=>unprotect(get(...names),protectedText);
   const prompt=read('Question Text','Question','Prompt','Term','Spanish','Front','English');
   const image=read('Image URL','Image','Question Image','Prompt Image'),imageAlt=read('Image Alt','Image Description','Alt Text');
@@ -141,7 +141,7 @@ export function parseImport(input,format='auto') {
   if(format==='json'||(format==='auto'&&/^[\[{]/.test(s.trim()))){
     let data;try{data=JSON.parse(s);}catch{throw new Error('This is not valid JSON.');}
     const cards=Array.isArray(data)?data:data.cards||data.questions||data.list?.cards;
-    if(!Array.isArray(cards))throw new Error('JSON must be a QuizDock backup or an array of cards.');
+    if(!Array.isArray(cards))throw new Error('JSON must be a Juegos TW backup or an array of cards.');
     if(cards.length>MAX_CARDS)throw new Error(`Split this import into lists of at most ${MAX_CARDS} cards.`);
     result.title=typeof data.title==='string'?data.title.slice(0,100):'';result.format='json';result.rows=cards.length;
     cards.forEach((c,i)=>add(()=>adaptJson(c),i+1));
@@ -198,7 +198,7 @@ export function exportList(raw,format='json') {
   const list=validateList(raw);
   if(format==='json')return JSON.stringify({format:'quizdock-list',version:1,...list},null,2);
   if(format!=='csv')throw new Error('Export format must be CSV or JSON.');
-  const extra=list.cards.some(c=>Object.keys(wordMetadata(c)).length)>0;const header=['Card Type','Question Text','Correct Answer','Accepted Alternatives','Answer 1','Answer 2','Answer 3','Answer 4','Correct Answer(s)','Image URL','Image Alt','Category','QuizDock Safe Text',...(extra?['Hint','Example','Repair','Word Parts']:[])];
+  const extra=list.cards.some(c=>Object.keys(wordMetadata(c)).length)>0;const header=['Card Type','Question Text','Correct Answer','Accepted Alternatives','Answer 1','Answer 2','Answer 3','Answer 4','Correct Answer(s)','Image URL','Image Alt','Category','Juegos TW Safe Text',...(extra?['Hint','Example','Repair','Word Parts']:[])];
   const rows=list.cards.map(c=>[c.type,c.prompt,c.type==='pair'?c.answer:'',c.type==='pair'?c.alternatives.join('|'):'',...[0,1,2,3].map(i=>c.type==='choice'?(c.choices[i]||''):''),c.type==='choice'?c.correct.map(i=>i+1).join(','):'',c.image,c.imageAlt,c.category||'','yes',...(extra?[c.hint||'',c.example||'',c.repair||'',c.parts?.join('|')||'']:[])].map(csvSafe));
   return [header,...rows].map(r=>r.map(csvQuote).join(',')).join('\r\n');
 }

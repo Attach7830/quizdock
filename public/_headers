@@ -12,5 +12,8 @@
   X-Frame-Options: DENY
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
+/examples/JuegosTW-Demo-Unit-Ropa-Gramatica-Cultura.csv
+  Content-Disposition: attachment; filename="JuegosTW-Demo-Unit-Ropa-Gramatica-Cultura.csv"
+
 /examples/QuizDock-Demo-Unit-Ropa-Gramatica-Cultura.csv
-  Content-Disposition: attachment; filename="QuizDock-Demo-Unit-Ropa-Gramatica-Cultura.csv"
+  Content-Disposition: attachment; filename="JuegosTW-Demo-Unit-Ropa-Gramatica-Cultura.csv"

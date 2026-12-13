@@ -37,7 +37,7 @@ def run():
   deck=call(sc,'solo-open',{'classId':fix['classId'],'listId':fix['listId']})['deck'];card=deck['cards'][0];answer={'classId':fix['classId'],'listId':fix['listId'],'cardId':card['id'],'answer':card['answer'],'mutationId':str(uuid.uuid4())}
   call(sc,'solo-answer',answer);call(sc,'solo-answer',answer);s.locator('[data-act=league-refresh]').click();s.wait_for_function('document.querySelector(".league-personal h3").textContent.includes("110")');check(call(sc,'league-home',{'classId':fix['classId']})['me']['xp']==110,'a real typed answer awards XP once across retries');check('190 character points' in s.locator('.balance').inner_text(),'league XP leaves the spending balance intact')
   candy_before=call(sc,'home')['studyRewards'][0]['completed']
-  # A real private Word Forge round saves XP during play and does not pay twice on finish.
+  # A real private Starlit Spellers round saves XP during play and does not pay twice on finish.
   created=sc.request.post(BASE+'/api/solo',data={'classId':fix['classId'],'listId':fix['listId'],'mode':'word','category':'all'},headers={'Origin':BASE});assert created.ok,created.text();solo=created.json()
   s.evaluate('(v)=>sessionStorage.setItem("quizdock-session",JSON.stringify(v))',{'role':'student','pin':solo['pin'],'token':solo['playerToken'],'playerId':solo['playerId']});s.goto(BASE+'/play.html');s.locator('[data-act=start]').click();s.wait_for_selector('#live-word-answer')
   mapping={c['prompt']:c['answer'] for c in deck['cards']};s.keyboard.insert_text(mapping[s.locator('.phase-heading').inner_text()]);s.wait_for_timeout(520);s.keyboard.press('Enter');s.wait_for_selector('[data-player-view=result]')
