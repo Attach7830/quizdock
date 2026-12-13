@@ -10,12 +10,12 @@ const resources=[
  ['/js/app.js','javascript'],
  ['/js/academy-ui.js','javascript','href="/demo"'],
  ['/about','html','href="/demo"'],
- ['/demo','html','src="/juegos-tw-demo.mp4?v=2"'],
+ ['/demo','html','src="/juegos-tw-demo.mp4?v=3"'],
  ['/favicon.svg','svg','<title>Juegos TW</title>'],
  ['/favicon.ico','image/'],
  ['/apple-touch-icon.png','image/png'],
- ['/juegos-tw-demo.jpg','image/jpeg'],
- ['/juegos-tw-demo.mp4?v=2','video/mp4']
+ ['/juegos-tw-demo.jpg?v=3','image/jpeg'],
+ ['/juegos-tw-demo.mp4?v=3','video/mp4']
 ];
 export async function checkHealth(base,expected=RELEASE,request=fetch){
  const url=new URL(base);if(url.protocol!=='https:')throw new Error('Health checks require HTTPS.');

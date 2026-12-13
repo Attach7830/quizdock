@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#10182c">
-  <meta name="description" content="Watch students practice ser and estar, play a live class game, and see how a teacher reviews the results in Juegos TW.">
-  <meta property="og:title" content="Juegos TW · A 30-second classroom demo">
-  <meta property="og:description" content="Follow one Spanish question from independent practice to the class report.">
-  <meta property="og:image" content="https://srtw.win/juegos-tw-demo.jpg">
+  <meta name="description" content="See Spanish practice, class games, homework reports, crosswords and student rewards in Juegos TW.">
+  <meta property="og:title" content="Juegos TW · A classroom tour in 59 seconds">
+  <meta property="og:description" content="See how students practice Spanish and how teachers track their progress.">
+  <meta property="og:image" content="https://srtw.win/juegos-tw-demo.jpg?v=3">
   <title>Classroom demo · Juegos TW</title>
   <link rel="icon" href="/favicon.ico?v=jtw1" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/favicon.svg?v=jtw1" type="image/svg+xml">
@@ -29,6 +29,12 @@
     .duration{font-size:13px;letter-spacing:.06em;font-weight:700;color:var(--mint)}
     video{display:block;aspect-ratio:16/9;width:100%;background:#0a1020;box-shadow:0 14px 56px #0003;border-radius:16px;outline:1px solid #465673}
     .meta{flex-wrap:wrap;font-size:15px;color:var(--muted);padding:18px 0}
+    .chapters{display:flex;gap:7px 9px;flex-wrap:wrap;padding:0 0 18px}
+    .chapters[hidden]{display:none}
+    .chapters button{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#18263c;color:#eff6ff;border:1px solid #3c536c;border-radius:9px;cursor:pointer;font:600 14px system-ui}
+    .chapters button span{color:var(--mint);font-size:13px;font-variant-numeric:tabular-nums}
+    .chapters button:hover{border-color:var(--mint)}
+    .chapters button:focus-visible{outline:3px solid #fbd58a;outline-offset:2px}
     details{border-top:1px solid #344760;padding:16px 0 32px;color:var(--muted);line-height:1.6}
     summary{width:fit-content;cursor:pointer;color:var(--mint);font-weight:600}
     details p{max-width:68ch;margin:10px 0}
@@ -41,18 +47,61 @@
   <a href="/about">Explore the games <span aria-hidden="true">→</span></a>
 </header>
 <main>
-  <div class="intro"><h1>Juegos TW in the classroom</h1><span class="duration">30 SECONDS</span></div>
-  <video aria-label="Spanish practice, live gameplay and a teacher report in Juegos TW" controls playsinline preload="metadata" poster="/juegos-tw-demo.jpg" width="1920">
-    <source src="/juegos-tw-demo.mp4?v=2" type="video/mp4">
-    <a href="/juegos-tw-demo.mp4?v=2">Open the demo video</a>
+  <div class="intro"><h1>Juegos TW in the classroom</h1><span class="duration">59 SECONDS</span></div>
+  <video aria-label="Juegos TW classroom demo with Spanish practice, games, teacher reports and student rewards" controls playsinline preload="metadata" poster="/juegos-tw-demo.jpg?v=3" width="1920">
+    <source src="/juegos-tw-demo.mp4?v=3" type="video/mp4">
+    <a href="/juegos-tw-demo.mp4?v=3">Open the demo video</a>
   </video>
-  <div class="meta"><span>Recorded in Juegos TW with simulated student responses.</span><a href="/juegos-tw-demo.mp4?v=2" download="Juegos-TW-Demo.mp4">Download MP4</a></div>
+  <div class="meta"><span>Recorded in Juegos TW with simulated student responses.</span><a href="/juegos-tw-demo.mp4?v=3" download="Juegos-TW-Demo.mp4">Download MP4</a></div>
+  <nav class="chapters" aria-label="Play a section of the demo" hidden>
+    <button type="button" data-start="0"><span>0:00</span>Practice</button>
+    <button type="button" data-start="7.8"><span>0:08</span>Live game</button>
+    <button type="button" data-start="13.8"><span>0:14</span>Class report</button>
+    <button type="button" data-start="19.2"><span>0:19</span>Homework</button>
+    <button type="button" data-start="29.4"><span>0:29</span>Crosswords</button>
+    <button type="button" data-start="36"><span>0:36</span>Leagues</button>
+    <button type="button" data-start="41.4"><span>0:41</span>Rewards</button>
+    <button type="button" data-start="51"><span>0:51</span>Raffle</button>
+  </nav>
   <details>
     <summary>Read the video description</summary>
     <p>Instrumental music plays throughout. A student practices <i lang="es">ser</i> and <i lang="es">estar</i> by completing the sentence <span lang="es">“El museo ___ en Madrid.”</span> The app checks the answer immediately.</p>
     <p>In a live game of Driftbay Vaults, the student chooses <i lang="es">está</i> and unlocks a treasure chest.</p>
-    <p>The teacher opens a report for 20 students who each answered six questions. For the museum question, 12 students chose <i lang="es">es</i> and eight chose <i lang="es">está</i>. The closing screen highlights instant feedback for students and results by question for teachers.</p>
+    <p>The teacher opens a report for 20 students who each answered six questions. For the museum question, 12 students chose <i lang="es">es</i> and eight chose <i lang="es">está</i>.</p>
+    <p>For homework, a student completes <span lang="es">“Ana y Luis ___ de Perú”</span> with <i lang="es">son</i>, checks the answer and submits the assignment. The teacher sees the student's active time, answer count, accuracy and submission status.</p>
+    <p>A student types <i lang="es">verde</i> for “green” in a 2D crossword, then rotates a 3D crossword to see words intersect around <i lang="es">casa</i>.</p>
+    <p>The weekly leaderboard shows who can advance to the next league. A student spends 25 character points on a paper boat hat. Extra typed practice earns progress toward a Jolly Rancher. Assigned homework is tracked separately.</p>
+    <p>The teacher draws a winner from game tickets. In this class, the teacher awards the winner one extra point on the weekly quiz. The video ends with instant feedback for students and results by question for teachers.</p>
   </details>
 </main>
+<script>
+  const movie=document.querySelector('video'), chapters=document.querySelector('.chapters');
+  chapters.hidden=false;
+  let requestId=0, fullMovie;
+  chapters.addEventListener('click',async event=>{
+    const button=event.target.closest('button[data-start]');
+    if(!button)return;
+    const id=++requestId, start=Number(button.dataset.start);
+    movie.scrollIntoView({block:'nearest'});
+    try {
+      movie.currentTime=start;
+      await movie.play();
+      // Some hosts serve the entire MP4 without allowing byte-range seeks.
+      if(id!==requestId || movie.currentTime>=start-.25 || movie.src.startsWith('blob:'))return;
+      movie.pause();
+      fullMovie??=fetch(movie.querySelector('source').src).then(response=>{
+        if(!response.ok)throw new Error('Video unavailable');
+        return response.blob();
+      }).then(blob=>URL.createObjectURL(blob));
+      const url=await fullMovie;
+      if(id!==requestId)return;
+      movie.src=url;
+      movie.currentTime=start;
+      await movie.play();
+    } catch {
+      if(id===requestId){fullMovie=undefined;movie.focus();}
+    }
+  });
+</script>
 </body>
 </html>

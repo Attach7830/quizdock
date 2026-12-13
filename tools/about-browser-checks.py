@@ -21,9 +21,9 @@ def run():
   reduced=b.new_context(ignore_https_errors=True,viewport={'width':390,'height':844},reduced_motion='reduce');r=reduced.new_page();r.goto(BASE+'/about.html');r.wait_for_selector('[data-hero-avatar] svg');check(r.locator('body').get_attribute('data-motion')=='off' and r.locator('.about-stage .about-motion').is_disabled(),'system reduced-motion preference disables animation');r.locator('.about-beat[data-world=word]').scroll_into_view_if_needed();r.wait_for_function('document.querySelector(".about-stage").dataset.world==="word"');check(r.locator('[data-world-title]').inner_text()=='Starlit Spellers','reduced-motion visitors still get changing game illustrations');r.goto(BASE+'/');r.wait_for_selector('a[href="/about.html"]');check(r.locator('header a[href="/about.html"]').count()==1,'signed-out homepage offers a convenient About link')
   check(r.locator('a[href="/demo"]').is_visible(),'signed-out visitors can open the classroom demo')
   r.locator('a[href="/demo"]').click();r.wait_for_selector('video')
-  check(r.locator('video[controls][playsinline] source[src="/juegos-tw-demo.mp4?v=2"]').count()==1,'demo plays inline with native controls')
+  check(r.locator('video[controls][playsinline] source[src="/juegos-tw-demo.mp4?v=3"]').count()==1,'demo plays inline with native controls')
   check(r.locator('video').get_attribute('autoplay') is None,'visitors decide when to start playback')
-  check(r.locator('a[download]').get_attribute('href')=='/juegos-tw-demo.mp4?v=2','standalone download is available')
+  check(r.locator('a[download]').get_attribute('href')=='/juegos-tw-demo.mp4?v=3','standalone download is available')
   check(s.locator('.about-hero a[href="/demo"]').count()==1,'About page links to the demo')
   for width in [320,390,768,1366]:
    r.set_viewport_size({'width':width,'height':820})

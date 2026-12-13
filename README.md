@@ -1,6 +1,6 @@
 # <img src="public/favicon.svg" width="32" height="32" alt=""> Juegos TW · classroom beta
 
-[Watch the 30-second classroom demo](https://srtw.win/demo) · [Explore the games](https://srtw.win/about)
+[Watch the 59-second classroom demo](https://srtw.win/demo) · [Explore the games](https://srtw.win/about)
 
 The public name is Juegos TW. The Worker name, cookie names, storage keys and backup identifiers remain unchanged for compatibility.
 
